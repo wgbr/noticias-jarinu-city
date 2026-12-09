@@ -1,0 +1,20 @@
+name: Restore site as index.html
+on:
+  workflow_dispatch:
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore original file as index.html
+        run: |
+          git config user.name "wgbr"
+          git config user.email "wgbr@users.noreply.github.com"
+          git show f2ea20f:noticias-de-jarinu-publico.html > index.html
+          git add index.html
+          git commit -m "Restore site content as index.html"
+          git push
